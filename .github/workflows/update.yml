@@ -1,0 +1,31 @@
+name: update
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'ECCE tag (default: latest non-prerelease)'
+        required: false
+        default: ''
+      force:
+        description: 'Rebuild even if the version is unchanged'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 4 * * *'
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import signing key
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: printf '%s\n' "$APT_SIGNING_KEY" | gpg --batch --import
+      - name: Update apt releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+        run: ./update.sh "${{ inputs.tag }}"
