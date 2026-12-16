@@ -1,5 +1,5 @@
 #!/bin/sh
-# Usage: build-repo.sh <trixie|noble> <dir>
+# Usage: build-repo.sh <trixie|noble|resolute> <dir>
 # Builds and signs a flat apt repository from the .deb files in <dir>.
 # Needs apt-ftparchive and gpg; the signing key must already be imported.
 set -eu

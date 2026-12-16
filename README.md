@@ -5,7 +5,8 @@ built from the latest FriendsofECCE/ECCE release. Each repository is a flat
 apt repository held as the assets of a release of this repo:
 
 - `trixie`: Debian 13 (trixie), amd64
-- `noble`: Ubuntu 24.04 (noble), amd64
+- `resolute`: Ubuntu 26.04 (resolute), amd64
+- `noble`: Ubuntu 24.04 (noble), amd64: ECCE 9.6.1, the last release built for 24.04
 
 Only the latest ECCE release is kept; older packages are removed when a new
 release is published. The releases here are repositories, not versions. For
@@ -32,9 +33,29 @@ One-line equivalent of the sources file:
 
     echo 'deb [signed-by=/etc/apt/keyrings/ecce.asc] https://github.com/FriendsofECCE/apt/releases/download/trixie ./' | sudo tee /etc/apt/sources.list.d/ecce.list
 
+## Ubuntu 26.04 (resolute)
+
+Same steps with `resolute` in place of `trixie`:
+
+    sudo apt install curl ca-certificates
+    sudo install -d -m 0755 /etc/apt/keyrings
+    sudo curl -fsSL -o /etc/apt/keyrings/ecce.asc https://github.com/FriendsofECCE/apt/releases/download/resolute/ecce.asc
+    sudo tee /etc/apt/sources.list.d/ecce.sources <<'EOS'
+    Types: deb
+    URIs: https://github.com/FriendsofECCE/apt/releases/download/resolute
+    Suites: ./
+    Signed-By: /etc/apt/keyrings/ecce.asc
+    EOS
+    sudo apt update
+    sudo apt install ecce-client      # and/or ecce-server
+
+One-line equivalent of the sources file:
+
+    echo 'deb [signed-by=/etc/apt/keyrings/ecce.asc] https://github.com/FriendsofECCE/apt/releases/download/resolute ./' | sudo tee /etc/apt/sources.list.d/ecce.list
+
 ## Ubuntu 24.04 (noble)
 
-Same steps with `noble` in place of `trixie`:
+ECCE 9.6.1 is the last release built for Ubuntu 24.04; this suite stays at it. Same steps with `noble` in place of `trixie`:
 
     sudo apt install curl ca-certificates
     sudo install -d -m 0755 /etc/apt/keyrings
